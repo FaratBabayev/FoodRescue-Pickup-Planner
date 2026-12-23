@@ -182,3 +182,11 @@
     border-right-color: var(--border);
   }
 }
+
+.listings { text-align: left; padding: 16px; }
+.filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+.filters label { display: flex; flex-direction: column; gap: 4px; }
+.listing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+.listing-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.listing-card img, .detail-image { width: 100%; max-width: 420px; }
+.pager { display: flex; gap: 12px; align-items: center; justify-content: center; }
