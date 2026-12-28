@@ -1,7 +1,7 @@
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import { UserProvider } from "./context/UserContext";
+import { FavouritesProvider } from "./context/FavouritesContext";
 import Layout from "./components/Layout";
 
 import HomePage from "./pages/HomePage";
@@ -14,15 +14,17 @@ function App() {
   return (
     <BrowserRouter>
       <UserProvider>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/users" element={<UserManagementPage />} />
-            <Route path="/discover" element={<DiscoveryPage />} />
-            <Route path="/listings/:id" element={<ListingDetailsPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
-        </Routes>
+        <FavouritesProvider>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/users" element={<UserManagementPage />} />
+              <Route path="/discover" element={<DiscoveryPage />} />
+              <Route path="/listings/:id" element={<ListingDetailsPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+          </Routes>
+        </FavouritesProvider>
       </UserProvider>
     </BrowserRouter>
   );
