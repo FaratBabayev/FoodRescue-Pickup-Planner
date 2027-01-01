@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch";
 import { useUser } from "../context/UserContext";
 import { money, discount, imageUrl, dateTime } from "../utils/format";
+import FavouriteButton from "../components/FavouriteButton";
 
 function Reviews({ listingId }) {
   // 100 is the API's page limit; enough for one batch's reviews.
@@ -53,6 +54,7 @@ function ListingDetailsPage() {
     <article className="listings">
       <Link to="/discover">Back to discovery</Link>
       <h1>{item.title}</h1>
+      <FavouriteButton listingId={item.id} />
       {item.images.map((src) => <img key={src} className="detail-image" src={imageUrl(src)} alt={item.title} />)}
       <p>{item.description}</p>
       <Provider id={item.providerId} />
