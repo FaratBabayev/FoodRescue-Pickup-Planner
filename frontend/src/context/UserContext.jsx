@@ -29,6 +29,7 @@ export function UserProvider({ children }) {
 
       setActiveUserId(userId);
       setActiveUserDetails(userDetails);
+      localStorage.setItem("food-rescue:active-user", userId);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -54,11 +55,14 @@ export function UserProvider({ children }) {
           throw new Error("No demo users were returned by the backend.");
         }
 
-        const defaultUser =
-          userList.find((user) => user.id === "usr-021") ||
-          userList[0];
+        const savedUserId = localStorage.getItem("food-rescue:active-user");
 
-        await selectUser(defaultUser.id);
+      const selectedUser =
+        userList.find((user) => user.id === savedUserId) ||
+        userList.find((user) => user.id === "usr-021") ||
+        userList[0];
+
+      await selectUser(selectedUser.id);
       } catch (err) {
         setError(err.message);
       } finally {

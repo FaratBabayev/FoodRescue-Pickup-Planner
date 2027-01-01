@@ -10,6 +10,9 @@ import NotFoundPage from "./pages/NotFoundPage";
 import DiscoveryPage from "./pages/DiscoveryPage";
 import ListingDetailsPage from "./pages/ListingDetailsPage";
 import FavouritesPage from "./pages/FavouritesPage";
+import ProviderListingsPage from "./pages/ProviderListingsPage";
+import CreateListingPage from "./pages/CreateListingPage";
+import EditListingPage from "./pages/EditListingPage";
 
 function App() {
   return (
@@ -23,6 +26,9 @@ function App() {
               <Route path="/discover" element={<DiscoveryPage />} />
               <Route path="/listings/:id" element={<ListingDetailsPage />} />
               <Route path="/favourites" element={<FavouritesPage />} />
+              <Route path="/my-listings" element={<ProviderListingsPage />} />
+              <Route path="/my-listings/new" element={<CreateListingPage />} />
+              <Route path="/my-listings/:id/edit" element={<EditListingPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
