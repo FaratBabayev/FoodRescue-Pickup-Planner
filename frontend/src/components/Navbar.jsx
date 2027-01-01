@@ -1,4 +1,3 @@
-
 import { NavLink } from "react-router-dom";
 import { useUser } from "../context/UserContext";
 
@@ -19,6 +18,7 @@ function Navbar() {
       <nav className="nav-links">
         <NavLink to="/">Home</NavLink>
         <NavLink to="/discover">Discover</NavLink>
+        <NavLink to="/favourites">Favourites</NavLink>
         <NavLink to="/users">User Management</NavLink>
       </nav>
 
