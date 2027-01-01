@@ -1,28 +1,52 @@
+
 import { Link } from "react-router-dom";
 import { useUser } from "../context/UserContext";
 import { useFavourites } from "../context/FavouritesContext";
 import { useFetch } from "../hooks/useFetch";
 import ListingCard from "../components/ListingCard";
-import FavouriteButton from "../components/FavouriteButton";
+import LoadingState from "../components/LoadingState";
+import ErrorState from "../components/ErrorState";
+import EmptyState from "../components/EmptyState";
 
 function SavedListing({ listingId }) {
-  const { result, loading, error, retry } = useFetch(`/listings/${encodeURIComponent(listingId)}`);
+  const {
+    result,
+    loading,
+    error,
+    retry
+  } = useFetch(`/listings/${encodeURIComponent(listingId)}`);
 
   if (loading) {
-    return <li>Loading listing...</li>;
+    return (
+      <li>
+        <LoadingState message="Loading saved listing..." />
+      </li>
+    );
   }
 
   if (error) {
     return (
       <li className="listing-card">
-        <p role="alert">Could not load listing {listingId}: {error}</p>
-        <button type="button" onClick={retry}>Try again</button>
-        <FavouriteButton listingId={listingId} />
+        <ErrorState
+          message={`Could not load listing ${listingId}: ${error}`}
+          onRetry={retry}
+        />
       </li>
     );
   }
 
-  return <ListingCard listing={result.data} />;
+  // Successfully loaded: display the actual listing.
+  const listing = result?.data;
+
+  if (!listing) {
+    return (
+      <li className="listing-card">
+        <ErrorState message="Listing information is unavailable." />
+      </li>
+    );
+  }
+
+  return <ListingCard listing={listing} />;
 }
 
 function FavouritesPage() {
@@ -30,7 +54,7 @@ function FavouritesPage() {
   const { favourites } = useFavourites();
 
   if (loading || switching) {
-    return <p>Loading favourites...</p>;
+    return <LoadingState message="Loading favourites..." />;
   }
 
   if (!activeUserId) {
@@ -40,14 +64,22 @@ function FavouritesPage() {
   return (
     <section className="listings">
       <h1>My favourites</h1>
+
       {favourites.length === 0 ? (
-        <div>
-          <p>You have no saved food packages.</p>
-          <Link to="/discover">Discover food packages</Link>
-        </div>
+        <EmptyState
+          title="No favourites yet"
+          message="Save food packages to find them here later."
+          action={
+            <Link to="/discover">
+              Discover food packages
+            </Link>
+          }
+        />
       ) : (
         <ul className="listing-grid">
-          {favourites.map(id => <SavedListing key={id} listingId={id} />)}
+          {favourites.map(id => (
+            <SavedListing key={id} listingId={id} />
+          ))}
         </ul>
       )}
     </section>

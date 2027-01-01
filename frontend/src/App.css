@@ -183,6 +183,31 @@
   }
 }
 
+.state-message {
+  padding: 20px;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.state-message p {
+  margin-bottom: 8px;
+}
+
+.state-message h3 {
+  margin-top: 0;
+  color: var(--text-h);
+}
+
+.error-message {
+  border-color: #dc7777;
+}
+
+.empty-message {
+  background: var(--social-bg);
+}
+
 .listings { text-align: left; padding: 16px; }
 .filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; align-items: end; }
 .filters label { display: flex; flex-direction: column; gap: 4px; }

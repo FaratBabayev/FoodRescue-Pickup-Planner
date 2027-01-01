@@ -1,7 +1,9 @@
 import { useSearchParams } from "react-router-dom";
 import ListingCard from "../components/ListingCard";
 import { useFetch } from "../hooks/useFetch";
-
+import LoadingState from "../components/LoadingState";
+import ErrorState from "../components/ErrorState";
+import EmptyState from "../components/EmptyState";
 const SORTS = {
   "createdAt:desc": "Newest",
   "price:asc": "Price: low to high",
@@ -32,21 +34,65 @@ function invalidRange(params) {
 }
 
 function Results({ params, onPage }) {
-  const { result, loading, error, retry } = useFetch(`/listings?${toQuery(params)}`);
-  if (loading) return <p role="status">Loading listings...</p>;
-  if (error) return <p role="alert">{error} <button onClick={retry}>Try again</button></p>;
+  const { result, loading, error, retry } = useFetch(
+    `/listings?${toQuery(params)}`
+  );
+
+  if (loading) {
+    return <LoadingState message="Loading listings..." />;
+  }
+
+  if (error) {
+    return (
+      <ErrorState
+        message={error}
+        onRetry={retry}
+      />
+    );
+  }
+
   const { data, pagination } = result;
-  if (!data.length) return <p>No listings match. Change or reset the filters.</p>;
+
+  if (!data.length) {
+    return (
+      <EmptyState
+        title="No listings found"
+        message="Change or reset the filters to find food packages."
+      />
+    );
+  }
+
   return (
     <>
       <p>{pagination.totalItems} results</p>
+
       <ul className="listing-grid">
-        {data.map((listing) => <ListingCard key={listing.id} listing={listing} />)}
+        {data.map((listing) => (
+          <ListingCard
+            key={listing.id}
+            listing={listing}
+          />
+        ))}
       </ul>
+
       <div className="pager">
-        <button disabled={!pagination.hasPreviousPage} onClick={() => onPage(pagination.page - 1)}>Previous</button>
-        <span>Page {pagination.page} of {pagination.totalPages}</span>
-        <button disabled={!pagination.hasNextPage} onClick={() => onPage(pagination.page + 1)}>Next</button>
+        <button
+          disabled={!pagination.hasPreviousPage}
+          onClick={() => onPage(pagination.page - 1)}
+        >
+          Previous
+        </button>
+
+        <span>
+          Page {pagination.page} of {pagination.totalPages}
+        </span>
+
+        <button
+          disabled={!pagination.hasNextPage}
+          onClick={() => onPage(pagination.page + 1)}
+        >
+          Next
+        </button>
       </div>
     </>
   );
