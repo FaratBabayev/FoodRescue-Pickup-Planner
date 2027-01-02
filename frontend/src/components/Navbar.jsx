@@ -18,6 +18,7 @@ function Navbar() {
       <nav className="nav-links">
         <NavLink to="/">Home</NavLink>
         <NavLink to="/discover">Discover</NavLink>
+        <NavLink to="/my-listings">My Listings</NavLink>
         <NavLink to="/favourites">Favourites</NavLink>
         <NavLink to="/users">User Management</NavLink>
       </nav>
